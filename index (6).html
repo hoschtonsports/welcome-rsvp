@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RSVP · Welcome to the Pack · Hoschton High School</title>
+<meta name="description" content="RSVP for Welcome to the Pack — a community celebration for Hoschton High School families. January 13, 6–8 PM at the Braselton Civic Center.">
+<meta property="og:title" content="Welcome to the Pack · RSVP">
+<meta property="og:description" content="Hoschton High School community celebration · Wed., Jan. 13 · 6–8 PM · Braselton Civic Center. Every Husky gets a free T-shirt!">
+<meta property="og:image" content="hhs-seal.png">
+<meta name="theme-color" content="#12284C">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   SETTINGS — paste your Apps Script web app URL below (ends in /exec)
+   ========================================================================= */
+</style>
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyn6rhlUW8MpjSWwKsCJwzf4iTlIaZqwmiySONIzdbRyudC0dqwDPN_0sJOlrWpCpeN/exec';
+</script>
+<style>
+:root{--blue:#7BADD3;--blue-50:#EEF5FB;--blue-100:#D9E8F4;--navy:#12284C;--navy-2:#1B3764;--gray:#B4B8B9;--bg:#F2F5F9;--ink:#12284C;--muted:#5D6B7E;--line:#DFE6EE;--red:#C0392B;--green:#23845A;
+  --head:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* Loader — husky head inside a spinning ring */
+#loader{position:fixed;inset:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:100;transition:opacity .45s ease}
+#loader.done{opacity:0;pointer-events:none}
+.husky-loader{position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center}
+.husky-loader img{width:84px;height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));animation:breathe 2.2s ease-in-out infinite}
+.husky-loader svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 1.15s linear infinite}
+.husky-loader .track{fill:none;stroke:rgba(123,173,211,.18);stroke-width:5}
+.husky-loader .arc{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-dasharray:95 260}
+.loader-text{color:#fff;font:800 26px var(--head);letter-spacing:1px;text-transform:uppercase}
+.loader-sub{color:var(--blue);font-size:13px;margin-top:-12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* Hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 60%,#2A4F86 100%);color:#fff;padding:34px 20px 90px;text-align:center;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;border:40px solid rgba(123,173,211,.09)}
+.hero::before{width:380px;height:380px;right:-160px;top:-170px}
+.hero::after{width:300px;height:300px;left:-150px;bottom:-170px}
+.seal{width:118px;height:auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.35));position:relative}
+.kicker{color:var(--blue);text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;margin-top:14px}
+.hero h1{font:800 clamp(44px,12vw,72px)/.92 var(--head);text-transform:uppercase;margin:6px 0 4px;letter-spacing:.5px}
+.hero .sub{font:700 20px var(--head);letter-spacing:1.5px;text-transform:uppercase;color:#D7E4F2}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin-top:18px;position:relative}
+.fact{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(123,173,211,.35);border-radius:40px;padding:8px 14px;font-weight:600;font-size:14.5px}
+.fact svg{width:17px;height:17px;stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fact a{color:#fff}
+
+main{max-width:680px;margin:-64px auto 0;padding:0 14px 40px;position:relative}
+.card{background:#fff;border-radius:18px;box-shadow:0 2px 4px rgba(18,40,76,.05),0 12px 30px rgba(18,40,76,.10);padding:22px 20px;margin-bottom:16px}
+.shirt{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--blue);background:var(--blue-50)}
+.shirt .ic{width:52px;height:52px;border-radius:14px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex:none}
+.shirt .ic svg{width:30px;height:30px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linejoin:round}
+.shirt h2{margin:0 0 4px;font:800 24px/1.05 var(--head);text-transform:uppercase}
+.shirt p{margin:0;font-size:15px}
+.shirt .bsn{font-weight:700}
+h2.sec{font:800 24px var(--head);text-transform:uppercase;margin:0 0 4px;letter-spacing:.3px}
+.lead{color:var(--muted);margin:0 0 14px;font-size:15px}
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.perk{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14.5px}
+.perk svg{width:20px;height:20px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.deadline{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:600}
+.deadline b{color:var(--blue);font:800 20px var(--head);text-transform:uppercase;letter-spacing:.5px}
+
+/* Form */
+.step{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--blue);font:800 17px var(--head);display:flex;align-items:center;justify-content:center;flex:none}
+label.fl{display:block;font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:0 0 5px}
+input[type=text],input[type=number],select,textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 13px;font-size:16px;outline:none;transition:.15s;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2312284C' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(123,173,211,.25)}
+.student{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;position:relative;transition:.2s}
+.student.ok{border-color:var(--green);background:#F5FBF8}
+.student.bad{border-color:var(--red);background:#FFF8F7}
+.student .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.student .full{grid-column:1/-1}
+.student .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.student .head b{font:700 17px var(--head);text-transform:uppercase;letter-spacing:.5px}
+.status{font-size:13.5px;font-weight:600;margin-top:8px;display:flex;align-items:center;gap:6px}
+.status.ok{color:var(--green)}.status.bad{color:var(--red)}.status.wait{color:var(--muted)}
+.status a{color:var(--navy);font-weight:700}
+.remove{background:none;border:0;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:4px}
+.add{width:100%;background:#fff;border:2px dashed var(--blue);color:var(--navy);border-radius:14px;padding:12px;font-weight:700;cursor:pointer}
+.add:disabled{opacity:.4;cursor:not-allowed}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.15s;background:#fff;text-align:left;width:100%}
+.choice:hover{border-color:var(--blue)}
+.choice .dot{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--bg)}
+.choice .dot svg{width:22px;height:22px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.choice b{display:block;font:800 21px/1.1 var(--head);text-transform:uppercase;letter-spacing:.3px}
+.choice span{font-size:13.5px;color:var(--muted)}
+.choice.on{border-color:var(--navy);background:var(--blue-50);box-shadow:0 0 0 3px rgba(123,173,211,.35)}
+.choice.yes .dot svg{stroke:var(--green)}.choice.maybe .dot svg{stroke:#C77C02}.choice.no .dot svg{stroke:var(--muted)}
+.choice.on .dot{background:var(--navy)}.choice.on .dot svg{stroke:#fff}
+.stepper{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;width:max-content}
+.stepper button{width:52px;height:50px;border:0;background:var(--bg);font-size:24px;font-weight:700;cursor:pointer;color:var(--navy)}
+.stepper input{width:70px;border:0;border-radius:0;text-align:center;font-weight:800;font-size:20px;box-shadow:none!important}
+.field{margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.submit{width:100%;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:16px;font:800 22px var(--head);text-transform:uppercase;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;transition:.15s}
+.submit:hover{background:var(--navy-2)}
+.submit:disabled{opacity:.6;cursor:wait}
+.mini-ring{width:22px;height:22px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+.alert{border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px}
+.alert.err{background:#FBECEA;color:var(--red);font-weight:600}
+.alert.info{background:var(--blue-50);color:var(--navy)}
+.privacy{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+.link-btn{background:none;border:0;color:var(--navy);text-decoration:underline;font-weight:700;cursor:pointer;padding:0;font-size:14.5px}
+
+/* Success */
+.success{text-align:center}
+.big-check{width:84px;height:84px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin:4px auto 10px;animation:pop .4s ease}
+.big-check svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.success h2{font:800 34px/1 var(--head);text-transform:uppercase;margin:6px 0}
+.code{display:inline-block;background:var(--navy);color:#fff;border-radius:12px;padding:10px 18px;font:800 30px var(--head);letter-spacing:3px;margin:8px 0}
+.summary{text-align:left;background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.summary div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.summary div:last-child{border-bottom:0}
+.cal{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:11px 16px;font-weight:700;text-decoration:none;border:1.5px solid var(--navy);color:var(--navy);background:#fff;cursor:pointer;font-size:14.5px}
+.btn.solid{background:var(--navy);color:#fff}
+
+footer{text-align:center;padding:10px 20px 40px;color:var(--muted);font-size:13px}
+footer .tag{font:800 22px var(--head);color:var(--navy);letter-spacing:1px}
+footer img{width:46px;opacity:.9}
+
+@media (max-width:520px){
+  .perks{grid-template-columns:1fr}
+  .student .grid,.two{grid-template-columns:1fr}
+  .card{padding:18px 16px}
+  .shirt{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="husky-loader">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="55"/><circle class="arc" cx="60" cy="60" r="55"/></svg>
+    <img src="husky-head.png" alt="Hoschton Huskies">
+  </div>
+  <div class="loader-text">Welcome to the Pack</div>
+  <div class="loader-sub">Loading your RSVP…</div>
+</div>
+
+<header class="hero">
+  <img class="seal" src="hhs-seal.png" alt="Hoschton High School seal">
+  <div class="kicker">Hoschton High School · Huskies</div>
+  <h1>Welcome to<br>the Pack</h1>
+  <div class="sub">Community Celebration</div>
+  <div class="facts">
+    <div class="fact"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="fDate">Wednesday, January 13</span></div>
+    <div class="fact"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span id="fTime">6:00–8:00 PM</span></div>
+    <div class="fact"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><a id="fLoc" href="https://www.google.com/maps/search/?api=1&query=Braselton+Civic+Center" target="_blank" rel="noopener">Braselton Civic Center</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="card shirt">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.7-2.1 3-4 3S8.5 4.7 8 3z"/></svg></div>
+    <div>
+      <h2>Every Husky gets a free T-shirt</h2>
+      <p>Courtesy of <span class="bsn">BSN Sports</span>, every Hoschton High School student will receive a free T-shirt, <b>whether you attend or not</b>. Please RSVP either way so we have your student's size.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="sec">Join the Pack</h2>
+    <p class="lead">Come celebrate Hoschton High School with your family and neighbors before our doors open in August 2027.</p>
+    <div class="perks">
+      <div class="perk"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.7-2.1 3-4 3S8.5 4.7 8 3z"/></svg>Free T-shirt pickup</div>
+      <div class="perk"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Photo opportunities</div>
+      <div class="perk"><svg viewBox="0 0 24 24"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Free promotional items</div>
+      <div class="perk"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Spirit Store</div>
+      <div class="perk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9c3 2.1 4.6 4.6 5 7.1M19.1 4.9c-3 2.1-4.6 4.6-5 7.1M2 12h20"/></svg>Games</div>
+      <div class="perk"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>DJ &amp; music</div>
+    </div>
+    <p class="lead" style="margin:10px 0 0;text-align:center"><b>…and much more!</b></p>
+    <div class="deadline"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7BADD3" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <div>Please RSVP by <b id="fDeadline">Wednesday, December 16</b></div></div>
+  </section>
+
+  <!-- RSVP FORM -->
+  <section class="card" id="formCard">
+    <form id="rsvpForm" novalidate>
+      <div class="step"><span class="num">1</span><h2 class="sec">Your HHS student</h2></div>
+      <p class="lead">Enter each Hoschton High School student in your family. One RSVP covers the whole family, and anyone in the family can respond.</p>
+      <div id="students"></div>
+      <button type="button" class="add" id="addStudent">+ Add another HHS student in our family</button>
+      <p class="privacy" style="margin-top:10px">Student number not coming up, or not a JCSS student yet? <button type="button" class="link-btn" data-join>I want to join the Pack</button></p>
+
+      <div class="step" style="margin-top:26px"><span class="num">2</span><h2 class="sec">Will you join us?</h2></div>
+      <div class="choices" role="radiogroup" aria-label="Will you attend?">
+        <button type="button" class="choice yes" data-v="Yes" role="radio" aria-checked="false"><span class="dot"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>We will be there!</b><span>Count us in for the celebration</span></span></button>
+        <button type="button" class="choice maybe" data-v="Maybe" role="radio" aria-checked="false"><span class="dot"><svg viewBox="0 0 24 24"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span><b>We may come</b><span>We're hoping to make it</span></span></button>
+        <button type="button" class="choice no" data-v="No" role="radio" aria-checked="false"><span class="dot"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></span><span><b>Unfortunately, we will be unable to attend</b><span>Your Husky will still get a free T-shirt</span></span></button>
+      </div>
+      <div id="partyBox" class="field hidden">
+        <label class="fl" for="party">How many people in your group (including students)?</label>
+        <div class="stepper"><button type="button" id="minus" aria-label="Fewer">−</button><input type="number" id="party" value="2" min="1" max="15" inputmode="numeric"><button type="button" id="plus" aria-label="More">+</button></div>
+      </div>
+
+      <div class="step" style="margin-top:26px"><span class="num">3</span><h2 class="sec">About you</h2></div>
+      <div class="two">
+        <div><label class="fl" for="who">Your name</label><input type="text" id="who" autocomplete="name" maxlength="80"></div>
+        <div><label class="fl" for="rel">Relationship</label><select id="rel"><option value="">Choose…</option><option>Parent/Guardian</option><option>Student</option><option>Grandparent</option><option>Other family member</option></select></div>
+      </div>
+      <div class="field"><label class="fl" for="note">Questions or comments (optional)</label><textarea id="note" rows="2" maxlength="500"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div id="formError" class="alert err hidden" role="alert"></div>
+      <button type="submit" class="submit" id="submitBtn" style="margin-top:18px">Submit RSVP</button>
+      <p class="privacy">Already RSVP'd? <button type="button" class="link-btn" id="openUpdate">Change your RSVP</button></p>
+      <p class="privacy">Student IDs are used only to confirm your RSVP and match T-shirt sizes. Please don't include medical or other sensitive information.</p>
+    </form>
+  </section>
+
+  <!-- UPDATE (existing RSVP) -->
+  <section class="card hidden" id="updateCard">
+    <h2 class="sec">Change your RSVP</h2>
+    <p class="lead">Enter the confirmation code from your RSVP and one of your students' IDs and last names.</p>
+    <div class="field" style="margin-top:0"><label class="fl" for="uCode">Confirmation code</label><input type="text" id="uCode" placeholder="HHS-XXXX" autocapitalize="characters" maxlength="12"></div>
+    <div class="two field">
+      <div><label class="fl" for="uId">Student ID (lunch number)</label><input type="text" id="uId" inputmode="numeric" maxlength="7"></div>
+      <div><label class="fl" for="uLast">Student last name</label><input type="text" id="uLast" maxlength="60"></div>
+    </div>
+    <div id="uError" class="alert err hidden" role="alert"></div>
+    <button type="button" class="submit" id="uFind" style="margin-top:16px">Find my RSVP</button>
+    <p class="privacy"><button type="button" class="link-btn" id="backToForm">← Back to a new RSVP</button></p>
+  </section>
+
+  <!-- JOIN THE PACK -->
+  <section class="card hidden" id="joinCard">
+    <h2 class="sec">I want to join the Pack</h2>
+    <p class="lead">Couldn't find your student, or not a Jackson County student yet? Leave your information and someone from Hoschton High School will reach out.</p>
+    <div class="two">
+      <div><label class="fl" for="jStudent">Student name</label><input type="text" id="jStudent" maxlength="80" autocomplete="off"></div>
+      <div><label class="fl" for="jNum">Student number</label><input type="text" id="jNum" inputmode="numeric" maxlength="5" placeholder="5 digits" autocomplete="off"></div>
+    </div>
+    <label class="fl" style="display:flex;align-items:center;gap:8px;margin-top:10px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);font-weight:600;cursor:pointer">
+      <input type="checkbox" id="jNotJcss" style="width:20px;height:20px;accent-color:#12284C"> Not a JCSS student</label>
+    <div class="field"><label class="fl" for="jParent">Parent / guardian name</label><input type="text" id="jParent" maxlength="80" autocomplete="name"></div>
+    <div class="two field">
+      <div><label class="fl" for="jEmail">Parent email</label><input type="text" id="jEmail" inputmode="email" maxlength="120" autocomplete="email"></div>
+      <div><label class="fl" for="jPhone">Parent contact number</label><input type="text" id="jPhone" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(706) 555-0123"></div>
+    </div>
+    <div id="jError" class="alert err hidden" role="alert"></div>
+    <div id="jUsed" class="hidden"></div>
+    <button type="button" class="submit" id="jSubmit" style="margin-top:16px">Send my information</button>
+    <p class="privacy"><button type="button" class="link-btn" data-back>← Back to RSVP</button></p>
+  </section>
+
+  <!-- REVIEW: "already submitted" seems wrong -->
+  <section class="card hidden" id="reviewCard">
+    <h2 class="sec">Already submitted?</h2>
+    <div class="alert info" id="rWhen" style="margin-top:0"></div>
+    <p class="lead" style="margin-top:12px">If you believe this is an error, leave your name and number and someone will reach out to you.</p>
+    <div class="two">
+      <div><label class="fl" for="rParent">Parent / guardian name</label><input type="text" id="rParent" maxlength="80" autocomplete="name"></div>
+      <div><label class="fl" for="rPhone">Parent contact number</label><input type="text" id="rPhone" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(706) 555-0123"></div>
+    </div>
+    <div id="rError" class="alert err hidden" role="alert"></div>
+    <button type="button" class="submit" id="rSubmit" style="margin-top:16px">Request a call back</button>
+    <p class="privacy">Did someone in your family already RSVP? <button type="button" class="link-btn" id="rChange">Change your RSVP with your confirmation code</button></p>
+    <p class="privacy"><button type="button" class="link-btn" data-back>← Back to RSVP</button></p>
+  </section>
+
+  <!-- CLOSED -->
+  <section class="card hidden" id="closedCard" style="text-align:center">
+    <h2 class="sec">RSVPs are closed</h2>
+    <p class="lead" id="closedMsg">Every Husky will still receive a free T-shirt.</p>
+  </section>
+
+  <!-- SUCCESS -->
+  <section class="card success hidden" id="successCard"></section>
+</main>
+
+<footer>
+  <img src="husky-head.png" alt=""><div class="tag">#ForThePack</div>
+  <div>Hoschton High School Athletics · Braselton, Georgia</div>
+  <div id="contactLine"></div>
+</footer>
+
+<script>
+(function () {
+'use strict';
+const DEFAULTS = { open: true, eventName: 'Welcome to the Pack', eventDate: '2027-01-13', eventTime: '6:00–8:00 PM', location: 'Braselton Civic Center',
+  deadline: '2026-12-16', contactEmail: '', shirtSizes: ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'], maxStudents: 6, maxPartySize: 15 };
+const SIZE_LABELS = { S: 'Adult Small', M: 'Adult Medium', L: 'Adult Large', XL: 'Adult XL', XXL: 'Adult 2XL (XXL)', XXXL: 'Adult 3XL (XXXL)' };
+let CFG = Object.assign({}, DEFAULTS);
+let response = '', mode = 'new', updateCtx = null, uid = 0;
+const $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function longDate(ymd, withYear) {
+  const p = String(ymd).split('-').map(Number); if (p.length < 3) return ymd;
+  return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', Object.assign({ weekday: 'long', month: 'long', day: 'numeric' }, withYear ? { year: 'numeric' } : {}));
+}
+const configured = API_URL && API_URL.indexOf('script.google.com') > -1;
+
+/* ---------- API ---------- */
+function apiGet(action) {
+  return fetch(API_URL + '?action=' + encodeURIComponent(action), { method: 'GET' }).then(function (r) { return r.json(); });
+}
+function apiPost(payload) {
+  // No custom headers: keeps this a "simple" request so Apps Script accepts it from GitHub Pages
+  return fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) }).then(function (r) { return r.json(); })
+    .catch(function () { return { ok: false, error: 'We couldn\'t reach the RSVP system. Check your connection and try again.' }; });
+}
+
+/* ---------- Loader ---------- */
+const started = Date.now();
+function hideLoader() {
+  const wait = Math.max(0, 900 - (Date.now() - started));
+  setTimeout(function () { const l = $('loader'); if (!l) return; l.classList.add('done'); setTimeout(function () { if (l.parentNode) l.remove(); }, 500); }, wait);
+}
+
+function applyConfig() {
+  $('fDate').textContent = longDate(CFG.eventDate);
+  $('fTime').textContent = CFG.eventTime;
+  $('fLoc').textContent = CFG.location;
+  $('fLoc').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CFG.location);
+  $('fDeadline').textContent = longDate(CFG.deadline);
+  $('party').max = CFG.maxPartySize;
+  if (CFG.contactEmail) $('contactLine').innerHTML = 'Questions? <a href="mailto:' + esc(CFG.contactEmail) + '">' + esc(CFG.contactEmail) + '</a>';
+  if (!CFG.open) {
+    $('formCard').classList.add('hidden');
+    $('closedCard').classList.remove('hidden');
+    $('closedMsg').textContent = CFG.closedReason || 'Every Husky will still receive a free T-shirt.';
+  }
+}
+
+/* ---------- Students ---------- */
+function sizeOptions(sel) {
+  return '<option value="">Choose a size…</option>' + CFG.shirtSizes.map(function (s) {
+    return '<option value="' + esc(s) + '"' + (s === sel ? ' selected' : '') + '>' + esc(SIZE_LABELS[s] || s) + '</option>';
+  }).join('');
+}
+function addStudent(prefill) {
+  const list = $('students');
+  if (list.children.length >= CFG.maxStudents) return;
+  const id = 'st' + (++uid);
+  const div = document.createElement('div');
+  div.className = 'student'; div.id = id; div.dataset.state = '';
+  div.innerHTML = '<div class="head"><b>Student ' + (list.children.length + 1) + '</b>' + (list.children.length ? '<button type="button" class="remove">Remove</button>' : '') + '</div>' +
+    '<div class="grid"><div><label class="fl" for="' + id + 'i">Student ID (lunch number)</label><input type="text" id="' + id + 'i" class="sid" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" placeholder="5 digits"></div>' +
+    '<div><label class="fl" for="' + id + 'l">Student last name</label><input type="text" id="' + id + 'l" class="slast" maxlength="60" autocomplete="off"></div>' +
+    '<div class="full"><label class="fl" for="' + id + 's">T-shirt size (adult)</label><select id="' + id + 's" class="ssize">' + sizeOptions(prefill && prefill.size) + '</select></div></div>' +
+    '<div class="status hidden"></div>';
+  list.appendChild(div);
+  const rm = div.querySelector('.remove');
+  if (rm) rm.addEventListener('click', function () { div.remove(); renumber(); });
+  const verifyNow = function () { scheduleVerify(div); };
+  div.querySelector('.sid').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, ''); setState(div, ''); verifyNow(); });
+  div.querySelector('.slast').addEventListener('input', function () { setState(div, ''); verifyNow(); });
+  div.querySelector('.slast').addEventListener('blur', function () { verifyNow(); });
+  renumber();
+}
+function renumber() {
+  Array.prototype.forEach.call($('students').children, function (d, i) { d.querySelector('.head b').textContent = 'Student ' + (i + 1); });
+  $('addStudent').disabled = $('students').children.length >= CFG.maxStudents;
+}
+function setState(div, state, html) {
+  div.dataset.state = state;
+  div.classList.toggle('ok', state === 'ok');
+  div.classList.toggle('bad', state === 'bad' || state === 'used');
+  const st = div.querySelector('.status');
+  if (!state) { st.classList.add('hidden'); return; }
+  st.className = 'status ' + (state === 'ok' ? 'ok' : state === 'wait' ? 'wait' : 'bad');
+  st.innerHTML = html;
+}
+function scheduleVerify(div) {
+  clearTimeout(div._t);
+  div._t = setTimeout(function () { verify(div); }, 600);
+}
+function verify(div) {
+  const id = div.querySelector('.sid').value.trim(), last = div.querySelector('.slast').value.trim();
+  if (id.length < 5 || last.length < 2) return Promise.resolve(false);
+  // duplicate within this form
+  const dup = Array.prototype.some.call($('students').children, function (d) { return d !== div && d.querySelector('.sid').value.trim() === id; });
+  if (dup) { setState(div, 'bad', 'This student is already listed above.'); return Promise.resolve(false); }
+  const key = id + '|' + last.toLowerCase();
+  if (div._key === key && div.dataset.state === 'ok') return Promise.resolve(true);
+  div._key = key;
+  setState(div, 'wait', '<span class="mini-ring" style="border-color:rgba(18,40,76,.2);border-top-color:#12284C;width:16px;height:16px;border-width:2px"></span> Checking…');
+  return apiPost({ action: 'verify', studentId: id, lastName: last }).then(function (r) {
+    if (div._key !== key) return false;
+    if (r.ok) { setState(div, 'ok', '✓ Student verified'); return true; }
+    if (r.code === 'USED') {
+      setState(div, 'used', '<span>' + esc(r.error) + ' <button type="button" class="link-btn" data-review>Think this is a mistake?</button> · <button type="button" class="link-btn" data-update>Change your RSVP</button></span>');
+      div.querySelector('[data-review]').addEventListener('click', function () { openReview(id, last, r.error); });
+      div.querySelector('[data-update]').addEventListener('click', function () { $('openUpdate').click(); });
+    } else if (r.code === 'NOMATCH') {
+      setState(div, 'bad', '<span>' + esc(r.error) + ' <button type="button" class="link-btn" data-join-row>Can\'t find your student? I want to join the Pack</button></span>');
+      div.querySelector('[data-join-row]').addEventListener('click', function () { openJoin(id); });
+    } else setState(div, 'bad', esc(r.error || 'Could not verify this student.'));
+    return false;
+  });
+}
+
+/* ---------- Response ---------- */
+function setResponse(v) {
+  response = v;
+  document.querySelectorAll('.choice').forEach(function (c) { const on = c.dataset.v === v; c.classList.toggle('on', on); c.setAttribute('aria-checked', on); });
+  $('partyBox').classList.toggle('hidden', v === 'No' || !v);
+}
+document.querySelectorAll('.choice').forEach(function (c) { c.addEventListener('click', function () { setResponse(c.dataset.v); }); });
+function clampParty(n) { n = parseInt(n, 10) || 1; return Math.max(1, Math.min(CFG.maxPartySize, n)); }
+$('minus').addEventListener('click', function () { $('party').value = clampParty(+$('party').value - 1); });
+$('plus').addEventListener('click', function () { $('party').value = clampParty(+$('party').value + 1); });
+$('party').addEventListener('change', function () { $('party').value = clampParty($('party').value); });
+
+/* ---------- Submit ---------- */
+function showError(id, msg) { const e = $(id); e.innerHTML = esc(msg); e.classList.remove('hidden'); e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+function busy(btn, on, label) { btn.disabled = on; btn.innerHTML = on ? '<span class="mini-ring"></span> Saving…' : label; }
+
+$('rsvpForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  $('formError').classList.add('hidden');
+  if (!configured) { showError('formError', 'This RSVP page is not connected yet. (Administrator: add the web app URL to API_URL in index.html.)'); return; }
+  const rows = Array.prototype.slice.call($('students').children);
+  const students = [];
+  for (let i = 0; i < rows.length; i++) {
+    const d = rows[i];
+    const s = { studentId: d.querySelector('.sid').value.trim(), lastName: d.querySelector('.slast').value.trim(), size: d.querySelector('.ssize').value };
+    if (mode === 'update') { s.studentId = d.dataset.sid; }
+    if (mode === 'new' && (s.studentId.length < 5 || !s.lastName)) { showError('formError', 'Please enter the student ID and last name for Student ' + (i + 1) + '.'); return; }
+    if (mode === 'new' && d.dataset.state && d.dataset.state !== 'ok' && d.dataset.state !== 'wait') { showError('formError', 'Please fix Student ' + (i + 1) + ' (see the message under that student).'); return; }
+    if (!s.size) { showError('formError', 'Please choose a T-shirt size for Student ' + (i + 1) + '.'); return; }
+    students.push(s);
+  }
+  if (!response) { showError('formError', 'Please choose whether you will attend.'); return; }
+  if ($('who').value.trim().length < 2) { showError('formError', 'Please enter your name.'); return; }
+  if (!$('rel').value) { showError('formError', 'Please choose your relationship to the student.'); return; }
+  const base = { response: response, responderName: $('who').value.trim(), relationship: $('rel').value,
+    partySize: response === 'No' ? 0 : clampParty($('party').value), note: $('note').value.trim(), website: $('website').value };
+  let payload;
+  if (mode === 'update') {
+    const sizes = {}; students.forEach(function (s) { sizes[s.studentId] = s.size; });
+    payload = Object.assign({ action: 'update', code: updateCtx.code, studentId: updateCtx.studentId, lastName: updateCtx.lastName, sizes: sizes }, base);
+  } else {
+    payload = Object.assign({ action: 'submit', students: students }, base);
+  }
+  const btn = $('submitBtn'), label = btn.textContent;
+  busy(btn, true);
+  apiPost(payload).then(function (r) {
+    busy(btn, false, label);
+    if (!r.ok) { showError('formError', r.error || 'Something went wrong. Please try again.'); return; }
+    showSuccess(r, students, base);
+  });
+});
+
+/* ---------- Success ---------- */
+function calLinks() {
+  const p = CFG.eventDate.replace(/-/g, '');
+  const details = 'Hoschton High School community celebration. Every HHS student gets a free T-shirt courtesy of BSN Sports! #ForThePack';
+  // 6:00–8:00 PM Eastern (EST, UTC-5) = 23:00–01:00 UTC
+  const next = (function () { const q = CFG.eventDate.split('-').map(Number); const d = new Date(Date.UTC(q[0], q[1] - 1, q[2] + 1)); return d.toISOString().slice(0, 10).replace(/-/g, ''); })();
+  const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(CFG.eventName) + '&dates=' + p + 'T230000Z/' + next + 'T010000Z' +
+    '&location=' + encodeURIComponent(CFG.location) + '&details=' + encodeURIComponent(details);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hoschton High School//Welcome to the Pack//EN', 'BEGIN:VEVENT', 'UID:wttp-' + p + '@hoschtonsports',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART:' + p + 'T230000Z', 'DTEND:' + next + 'T010000Z',
+    'SUMMARY:' + CFG.eventName, 'LOCATION:' + CFG.location, 'DESCRIPTION:' + details, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  return { google: g, ics: 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics) };
+}
+function showSuccess(r, students, base) {
+  const label = { Yes: 'We will be there!', Maybe: 'We may come', No: 'Unable to attend' }[base.response];
+  const head = base.response === 'No' ? 'Thanks for letting us know!' : base.response === 'Maybe' ? 'Thanks! We hope to see you' : "You're on the list!";
+  const cal = calLinks();
+  $('successCard').innerHTML = '<div class="big-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>' +
+    '<h2>' + esc(head) + '</h2><p class="lead" style="margin:0">' + (r.updated ? 'Your RSVP has been updated.' : 'Your RSVP has been received.') + '</p>' +
+    '<div>Your confirmation code</div><div class="code">' + esc(r.code) + '</div>' +
+    '<div class="privacy" style="margin-top:0">Screenshot or save this code. You\'ll need it to change your RSVP.</div>' +
+    '<div class="summary"><div><span>Response</span><b>' + esc(label) + '</b></div>' +
+    (base.response !== 'No' ? '<div><span>Group size</span><b>' + esc(base.partySize) + '</b></div>' : '') +
+    students.map(function (s, i) { return '<div><span>Student ' + (i + 1) + ' (ID ••' + esc(String(s.studentId).slice(-3)) + ')</span><b>' + esc(SIZE_LABELS[s.size] || s.size) + '</b></div>'; }).join('') +
+    '</div>' +
+    '<div class="alert info" style="text-align:left"><b>Free T-shirt:</b> ' + (base.response === 'No' ? 'Even though you can\'t make it, your Husky will still receive a free T-shirt courtesy of BSN Sports.' : 'Every HHS student can pick up a free T-shirt at the event, courtesy of BSN Sports.') + '</div>' +
+    (base.response !== 'No' ? '<div class="cal"><a class="btn solid" href="' + esc(cal.google) + '" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn" href="' + cal.ics + '" download="welcome-to-the-pack.ics">Apple / Outlook calendar</a></div>' : '') +
+    '<p style="margin-top:18px;font:800 24px var(--head);color:var(--navy);letter-spacing:1px">#ForThePack</p>';
+  $('formCard').classList.add('hidden'); $('updateCard').classList.add('hidden');
+  $('successCard').classList.remove('hidden');
+  $('successCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- Update existing RSVP ---------- */
+$('openUpdate').addEventListener('click', function () {
+  $('formCard').classList.add('hidden'); $('updateCard').classList.remove('hidden');
+  const first = $('students').querySelector('.student');
+  if (first) { $('uId').value = first.querySelector('.sid').value; $('uLast').value = first.querySelector('.slast').value; }
+  $('updateCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('backToForm').addEventListener('click', function () { resetToNew(); });
+$('uId').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, ''); });
+$('uFind').addEventListener('click', function () {
+  $('uError').classList.add('hidden');
+  if (!configured) { showError('uError', 'This RSVP page is not connected yet.'); return; }
+  const code = $('uCode').value.trim(), id = $('uId').value.trim(), last = $('uLast').value.trim();
+  if (!code || id.length < 5 || !last) { showError('uError', 'Please fill in all three boxes.'); return; }
+  const btn = $('uFind'); busy(btn, true);
+  apiPost({ action: 'lookup', code: code, studentId: id, lastName: last }).then(function (r) {
+    busy(btn, false, 'Find my RSVP');
+    if (!r.ok) { showError('uError', r.error); return; }
+    mode = 'update'; updateCtx = { code: code, studentId: id, lastName: last };
+    $('students').innerHTML = '';
+    r.students.forEach(function (s, i) {
+      addStudent({ size: s.size });
+      const d = $('students').lastElementChild;
+      d.dataset.sid = s.studentId; d.dataset.state = 'ok';
+      d.querySelector('.sid').value = '••' + String(s.studentId).slice(-3); d.querySelector('.sid').disabled = true;
+      d.querySelector('.slast').value = '(on file)'; d.querySelector('.slast').disabled = true;
+      const rm = d.querySelector('.remove'); if (rm) rm.remove();
+      d.classList.add('ok');
+    });
+    $('addStudent').classList.add('hidden');
+    setResponse(r.response); if (r.partySize) $('party').value = r.partySize;
+    $('who').value = r.responderName || ''; $('rel').value = r.relationship || ''; $('note').value = r.note || '';
+    $('submitBtn').textContent = 'Update RSVP';
+    $('updateCard').classList.add('hidden'); $('formCard').classList.remove('hidden');
+    $('formCard').insertAdjacentHTML('afterbegin', '<div class="alert info" id="updBanner" style="margin:0 0 16px">Editing RSVP <b>' + esc(code.toUpperCase()) + '</b>. Change anything below and press <b>Update RSVP</b>.</div>');
+    $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+function resetToNew() {
+  mode = 'new'; updateCtx = null;
+  const b = $('updBanner'); if (b) b.remove();
+  $('students').innerHTML = ''; addStudent();
+  $('addStudent').classList.remove('hidden');
+  $('submitBtn').textContent = 'Submit RSVP';
+  $('updateCard').classList.add('hidden'); $('formCard').classList.remove('hidden');
+}
+
+/* ---------- Join the Pack / review requests ---------- */
+const PANELS = ['formCard', 'updateCard', 'joinCard', 'reviewCard', 'successCard'];
+function showPanel(id) {
+  PANELS.forEach(function (p) { $(p).classList.toggle('hidden', p !== id); });
+  $(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+let reviewCtx = null;
+function openJoin(prefillId) {
+  ['jError', 'jUsed'].forEach(function (x) { $(x).classList.add('hidden'); });
+  $('jSubmit').classList.remove('hidden');
+  if (prefillId) { $('jNum').value = prefillId; $('jNotJcss').checked = false; $('jNum').disabled = false; }
+  showPanel('joinCard');
+}
+function openReview(id, last, msg) {
+  reviewCtx = { studentId: id, lastName: last };
+  $('rWhen').innerHTML = esc(msg);
+  $('rError').classList.add('hidden');
+  showPanel('reviewCard');
+}
+document.querySelectorAll('[data-join]').forEach(function (b) { b.addEventListener('click', function () { openJoin(''); }); });
+document.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { showPanel('formCard'); }); });
+$('rChange').addEventListener('click', function () { showPanel('formCard'); $('openUpdate').click(); });
+$('jNotJcss').addEventListener('change', function (e) { $('jNum').disabled = e.target.checked; if (e.target.checked) $('jNum').value = ''; });
+$('jNum').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, ''); });
+function phoneOk(v) { const d = String(v).replace(/\D/g, ''); return d.length === 10 || (d.length === 11 && d[0] === '1'); }
+$('jSubmit').addEventListener('click', function () {
+  $('jError').classList.add('hidden'); $('jUsed').classList.add('hidden');
+  if (!configured) { showError('jError', 'This RSVP page is not connected yet.'); return; }
+  const p = { action: 'join', studentName: $('jStudent').value.trim(), studentNumber: $('jNum').value.trim(), notJcss: $('jNotJcss').checked,
+    parentName: $('jParent').value.trim(), parentEmail: $('jEmail').value.trim(), parentPhone: $('jPhone').value.trim(), website: $('website').value };
+  if (p.studentName.length < 2) return showError('jError', "Please enter the student's name.");
+  if (!p.notJcss && !/^\d{5}$/.test(p.studentNumber)) return showError('jError', 'Please enter the 5-digit student number, or check "Not a JCSS student."');
+  if (p.parentName.length < 2) return showError('jError', 'Please enter the parent or guardian name.');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.parentEmail)) return showError('jError', 'Please enter a valid email address.');
+  if (!phoneOk(p.parentPhone)) return showError('jError', 'Please enter a 10-digit phone number.');
+  const btn = $('jSubmit'); busy(btn, true);
+  apiPost(p).then(function (r) {
+    busy(btn, false, 'Send my information');
+    if (r.code === 'USED') {
+      // This number already has an RSVP — joining is not an option
+      $('jUsed').innerHTML = '<div class="alert err">' + esc(r.error) + '</div><p class="privacy">If you believe this is an error, <button type="button" class="link-btn" id="jToReview">leave your name and number</button> and someone will reach out.</p>';
+      $('jUsed').classList.remove('hidden'); btn.classList.add('hidden');
+      $('jToReview').addEventListener('click', function () {
+        reviewCtx = { studentId: p.studentNumber, lastName: '', fromJoin: true, parentName: p.parentName, parentPhone: p.parentPhone };
+        $('rWhen').innerHTML = esc(r.error); $('rParent').value = p.parentName; $('rPhone').value = p.parentPhone; $('rError').classList.add('hidden');
+        showPanel('reviewCard');
+      });
+      return;
+    }
+    if (!r.ok) { showError('jError', r.error); return; }
+    doneMessage('Welcome to the Pack!', r.duplicate ? 'We already have your information for this student. Someone from Hoschton High School will reach out soon.'
+      : 'Thanks, ' + p.parentName.split(' ')[0] + '! We received your information. Someone from Hoschton High School will reach out to you soon.');
+  });
+});
+$('rSubmit').addEventListener('click', function () {
+  $('rError').classList.add('hidden');
+  const name = $('rParent').value.trim(), phone = $('rPhone').value.trim();
+  if (name.length < 2) return showError('rError', 'Please enter the parent or guardian name.');
+  if (!phoneOk(phone)) return showError('rError', 'Please enter a 10-digit phone number.');
+  if (!reviewCtx) return;
+  const btn = $('rSubmit'); busy(btn, true);
+  apiPost({ action: 'review', studentId: reviewCtx.studentId, lastName: reviewCtx.lastName, parentName: name, parentPhone: phone, website: $('website').value }).then(function (r) {
+    busy(btn, false, 'Request a call back');
+    if (!r.ok) { showError('rError', r.error); return; }
+    doneMessage('We\'ll be in touch', r.duplicate ? 'We already have a request for this student. Someone will reach out to you soon.' : 'Thanks, ' + name.split(' ')[0] + '. Someone from Hoschton High School will reach out to you soon.');
+  });
+});
+function doneMessage(title, text) {
+  $('successCard').innerHTML = '<div class="big-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><h2>' + esc(title) + '</h2><p class="lead">' + esc(text) + '</p>' +
+    '<p style="margin-top:18px;font:800 24px var(--head);color:var(--navy);letter-spacing:1px">#ForThePack</p>';
+  showPanel('successCard');
+}
+
+/* ---------- Boot ---------- */
+$('addStudent').addEventListener('click', function () { addStudent(); });
+addStudent();
+applyConfig();
+if (!configured) { hideLoader(); return; }
+const timeout = setTimeout(hideLoader, 8000);
+apiGet('config').then(function (c) {
+  if (c && c.ok) { CFG = Object.assign({}, DEFAULTS, c); applyConfig(); document.querySelectorAll('.ssize').forEach(function (s) { const v = s.value; s.innerHTML = sizeOptions(v); }); }
+}).catch(function () {}).then(function () { clearTimeout(timeout); hideLoader(); });
+})();
+</script>
+</body>
+</html>
